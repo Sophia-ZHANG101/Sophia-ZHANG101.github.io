@@ -1,0 +1,146 @@
+import type { ComplianceAlert, WorkTask } from '../types';
+
+export const WORK_TASKS: WorkTask[] = [
+  {
+    id: 'task-001',
+    title: '复核儿童连帽浴巾新版检测报告',
+    skuId: 'JLY-TW-034',
+    skuName: '云柔儿童连帽浴巾 · SophiaZ',
+    assignee: 'SophiaZ',
+    due: '今天 16:00',
+    status: '待审批',
+    tone: 'amber',
+    priority: '高',
+    target: '/workbench/JLY-TW-034?space=au&tab=assessment',
+    illustration: 'towel-kids',
+  },
+  {
+    id: 'task-002',
+    title: '补齐护理标签英文说明',
+    skuId: 'JLY-TW-001',
+    skuName: '新疆长绒棉纯棉毛巾 · 周琪',
+    assignee: '周琪',
+    due: '明天 12:00',
+    status: '进行中',
+    tone: 'blue',
+    priority: '高',
+    target: '/workbench/JLY-TW-001?space=au&tab=drafting',
+    illustration: 'towel-cream',
+  },
+  {
+    id: 'task-003',
+    title: '确认包边线成分与供应商声明是否一致',
+    skuId: 'JLY-TW-001',
+    skuName: '新疆长绒棉纯棉毛巾 · 周琪',
+    assignee: '周琪',
+    due: '今天 18:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '高',
+    target: '/workbench/JLY-TW-001?space=au&tab=assessment',
+    illustration: 'towel-cream',
+  },
+  {
+    id: 'task-004',
+    title: '完善礼盒预包装数量标识',
+    skuId: 'JLY-GF-047',
+    skuName: '棉感礼盒浴巾 · 月白 · 周琪',
+    assignee: '周琪',
+    due: '12月29日 18:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '高',
+    target: '/workbench/JLY-GF-047?space=my&tab=drafting',
+    illustration: 'towel-gift',
+  },
+  {
+    id: 'task-005',
+    title: '核对马来西亚马来语标签译文',
+    skuId: 'JLY-TW-001',
+    skuName: '新疆长绒棉纯棉毛巾 · 周琪',
+    assignee: '周琪',
+    due: '12月30日 10:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '高',
+    target: '/workbench/JLY-TW-001?space=my&tab=drafting',
+    illustration: 'towel-cream',
+  },
+  {
+    id: 'task-006',
+    title: '上传纯棉毛巾 2026 年检测报告',
+    skuId: 'JLY-TW-001',
+    skuName: '新疆长绒棉纯棉毛巾 · SophiaZ',
+    assignee: 'SophiaZ',
+    due: '12月31日 18:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '中',
+    target: '/workbench/JLY-TW-001?space=au&tab=sku',
+    illustration: 'towel-cream',
+  },
+  {
+    id: 'task-007',
+    title: '确认美国渠道棉产地声明',
+    skuId: 'JLY-TW-012',
+    skuName: '长绒棉方巾 120g · SophiaZ',
+    assignee: 'SophiaZ',
+    due: '1月2日 10:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '中',
+    target: '/workbench/JLY-TW-012?space=au&tab=assessment',
+    illustration: 'towel-letter',
+  },
+  {
+    id: 'task-008',
+    title: '完成周度法规变化确认',
+    skuName: '全部市场 · SophiaZ',
+    assignee: 'SophiaZ',
+    due: '1月4日 18:00',
+    status: '待处理',
+    tone: 'gray',
+    priority: '中',
+    target: '/monitor?tab=regulations',
+  },
+];
+
+export const COMPLIANCE_ALERTS: ComplianceAlert[] = [
+  {
+    id: 'alert-au-trade-desc',
+    market: '澳大利亚',
+    marketCode: 'AU',
+    badge: '即将生效',
+    badgeTone: 'green',
+    meta: '澳大利亚 · 已公布 · 尚未生效',
+    title: '澳大利亚进口贸易描述条例 2026 已公布，2027 年 3 月 31 日生效',
+    date: '2027 年 3 月 31 日生效',
+    target: '/regulations/au-trade-desc-2026?from=home',
+  },
+  {
+    id: 'alert-my-prepackage',
+    market: '马来西亚',
+    marketCode: 'MY',
+    badge: '核验更正',
+    badgeTone: 'blue',
+    meta: '马来西亚 · 现行 · 截至 2026-12-26 核验',
+    title: '马来西亚预包装数量标识：现行命令为 P.U.(A) 296/2023',
+    date: '2024 年 6 月 4 日生效',
+    target: '/regulations/my-prepackage-296-2023?from=home',
+  },
+];
+
+export const QUICK_PROMPTS = [
+  '评估新疆长绒棉纯棉毛巾出口澳大利亚的合规风险',
+  '查看本周澳大利亚和马来西亚的法规变化',
+  '起草澳大利亚护理标签英文草稿',
+  '核对马来西亚预包装数量标识要求',
+];
+
+export function greetingFor(date = new Date()) {
+  const hour = date.getHours();
+  if (hour < 6) return '夜深了';
+  if (hour < 12) return '上午好';
+  if (hour < 18) return '下午好';
+  return '晚上好';
+}
